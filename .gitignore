@@ -1,0 +1,26 @@
+# Java / Maven
+developer-community-platform/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+developer-community-platform/src/main/resources/application-local.properties
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Test and runtime data
+*.log
+docker-data/
