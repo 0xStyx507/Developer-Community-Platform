@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora una conversación técnica de Developer Community Platform en una demo interactiva con datos ficticios.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Dev Community | Demo interactiva</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="frame toolbar">
+    <strong class="brand">Dev Community<span>.</span></strong>
+    <button id="reset" type="button" class="quiet">Reiniciar demo</button>
+  </div></header>
+  <main class="frame">
+    <header class="hero">
+      <p class="eyebrow">DEMO INTERACTIVA · PORTAFOLIO JAVA</p>
+      <h1>Las mejores preguntas abren mejores conversaciones.</h1>
+      <p>Explora un hilo, publica una pregunta y cambia de rol para responder.</p>
+      <p class="notice">Esta demo usa datos ficticios. No pide cuenta, no se conecta al backend y pierde los cambios al recargar.</p>
+    </header>
+    <div class="mode" aria-label="Rol simulado">
+      <label for="role">Ver como</label>
+      <select id="role">
+        <option value="guest">Visitante</option>
+        <option value="author">Autor de demo</option>
+        <option value="reader">Participante de demo</option>
+      </select>
+      <span id="feedback" role="status"></span>
+    </div>
+    <section aria-labelledby="feed-heading">
+      <div class="section-head">
+        <h2 id="feed-heading">Conversaciones</h2>
+        <label for="search">Buscar por título o etiqueta<input id="search" type="search" placeholder="Ej. flyway"></label>
+      </div>
+      <div id="feed" class="feed"></div>
+    </section>
+    <section id="thread" class="panel" aria-labelledby="thread-heading" hidden>
+      <h2 id="thread-heading" tabindex="-1"></h2>
+      <p id="thread-body"></p>
+      <h3>Respuestas</h3>
+      <ul id="replies"></ul>
+      <p id="guest-message">Cambia a un rol de demo para responder.</p>
+      <form id="reply-form" hidden>
+        <label for="reply">Tu respuesta</label>
+        <textarea id="reply" maxlength="600" required></textarea>
+        <button type="submit">Enviar respuesta</button>
+      </form>
+    </section>
+    <section id="compose" class="panel" aria-labelledby="compose-heading" hidden>
+      <h2 id="compose-heading">Nueva publicación</h2>
+      <form id="post-form">
+        <label for="title">Título</label><input id="title" maxlength="100" required>
+        <label for="body">Contenido</label><textarea id="body" maxlength="800" required></textarea>
+        <label for="tags">Etiquetas separadas por coma</label><input id="tags" maxlength="80" required>
+        <button type="submit">Publicar</button>
+      </form>
+    </section>
+  </main>
+  <footer class="frame footer"><a href="https://github.com/0xStyx507/Developer-Community-Platform">Ver el repositorio y las pruebas del backend</a></footer>
+  <noscript>Activa JavaScript para probar la demo.</noscript>
+</body>
+</html>
