@@ -17,6 +17,16 @@ El proyecto está diseñado como una base evolutiva para una plataforma de comun
 Captura del hilo como visitante en un entorno de prueba con cuentas y contenido
 ficticios. El flujo también se valida en Chromium con Spring Boot y PostgreSQL.
 
+### Demo interactiva de portafolio
+
+[Abre la demo pública](https://dev-community-demo-0xstyx507.famouswallaby5.chatgpt.site). No necesitas registrarte.
+
+La carpeta [`demo/`](demo/) es una versión estática con datos ficticios.
+Permite buscar, simular el rol de autor para publicar y cambiar al rol de
+participante para responder. No pide credenciales ni conecta con la API:
+los cambios se descartan al recargar o pulsar **Reiniciar demo**.
+La prueba en Chromium valida el flujo en móvil, sin llamadas externas.
+
 ## Estado del proyecto
 
 La plataforma se encuentra en evolución activa. La base actual incluye autenticación, gestión de sesiones, publicaciones, etiquetas, respuestas, perfil de usuario, auditoría, documentación OpenAPI y un frontend inicial en Next.js.
