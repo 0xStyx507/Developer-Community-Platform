@@ -1,4 +1,4 @@
-import type { AuthResponse, Page, Post, User } from "./types";
+import type { AuthResponse, Page, Post, Reply, User } from "./types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080/api/v1";
 
@@ -63,6 +63,10 @@ export function createPost(token: string, payload: { title: string; content: str
   return request<Post>("/posts", { method: "POST", body: JSON.stringify(payload) }, token);
 }
 
+export function getPost(id: number) {
+  return request<Post>(`/posts/${id}`);
+}
+
 export function createReply(token: string, postId: number, content: string) {
-  return request(`/posts/${postId}/replies`, { method: "POST", body: JSON.stringify({ content }) }, token);
+  return request<Reply>(`/posts/${postId}/replies`, { method: "POST", body: JSON.stringify({ content }) }, token);
 }

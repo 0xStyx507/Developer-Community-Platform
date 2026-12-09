@@ -4,6 +4,19 @@ Plataforma full-stack para construir una comunidad de desarrolladores alrededor 
 
 El proyecto está diseñado como una base evolutiva para una plataforma de comunidad: backend seguro, frontend web, persistencia versionada, desarrollo reproducible con Docker y una arquitectura preparada para crecer sin mezclar responsabilidades.
 
+## El flujo en 60 segundos
+
+1. Crea una cuenta y abre **Mi espacio**.
+2. Publica una pregunta con una o dos etiquetas.
+3. En otro perfil del navegador, crea una segunda cuenta. Abre la publicación
+   desde **Explorar** y envía una respuesta.
+4. Abre el hilo como visitante para confirmar que la respuesta quedó guardada.
+
+![Vista del hilo con una pregunta sobre Flyway, etiquetas y una respuesta de ejemplo.](docs/images/hilo-publicacion.jpg)
+
+Captura del hilo como visitante en un entorno de prueba con cuentas y contenido
+ficticios. El flujo también se valida en Chromium con Spring Boot y PostgreSQL.
+
 ## Estado del proyecto
 
 La plataforma se encuentra en evolución activa. La base actual incluye autenticación, gestión de sesiones, publicaciones, etiquetas, respuestas, perfil de usuario, auditoría, documentación OpenAPI y un frontend inicial en Next.js.
@@ -102,53 +115,48 @@ Para ejecutar servicios directamente en el host:
 - Node.js 22 y npm.
 - PostgreSQL 16, si el backend no se ejecuta mediante Docker Compose.
 
-## Inicio rápido con Docker
+## Inicio rápido con Docker Compose
 
-1. Clona el repositorio y entra en la carpeta del proyecto.
+Desde la raíz del repositorio, comprueba que tengas Docker iniciado y
+`docker compose version` disponible. Compose usa los puertos locales `3000`,
+`8080` y `5432`; déjalos libres antes de arrancar.
 
-2. Crea el archivo de variables locales:
+Si ya tienes `.env`, conserva tu archivo. Si no, crea uno a partir de la plantilla:
 
-   ```bash
-   cp .env.example .env
-   ```
-
-   En PowerShell:
-
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-3. Cambia al menos `JWT_SECRET` por un valor aleatorio de 32 caracteres o más.
-
-4. Levanta la plataforma:
-
-   ```bash
-   docker compose up --build
-   ```
-
-5. Accede a los servicios:
-
-   | Servicio | URL |
-   | --- | --- |
-   | Frontend | http://localhost:3000 |
-   | API | http://localhost:8080 |
-| Swagger UI | http://localhost:8080/swagger-ui/index.html |
-| OpenAPI YAML | http://localhost:8080/openapi.yaml |
-| OpenAPI generado | http://localhost:8080/v3/api-docs |
-   | Health check | http://localhost:8080/actuator/health |
-   | PostgreSQL | localhost:5432 |
-
-Para detener los contenedores:
+**Linux o macOS:**
 
 ```bash
-docker compose down
+cp .env.example .env
 ```
 
-Para detenerlos y eliminar también el volumen local de PostgreSQL:
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Antes de arrancar, sustituye
+`JWT_SECRET` por un valor aleatorio de al menos 32 caracteres. No uses
+credenciales de producción ni subas `.env` al repositorio.
 
 ```bash
-docker compose down -v
+docker compose config --quiet
+docker compose up --build --detach
+docker compose ps
 ```
+
+- Abre [Dev Community](http://localhost:3000) para probar el flujo.
+- Comprueba el [estado de la API](http://localhost:8080/actuator/health): debe
+  devolver `"status":"UP"`.
+- Para explorar el contrato, abre [Swagger UI](http://localhost:8080/swagger-ui/index.html)
+  o descarga [OpenAPI YAML](http://localhost:8080/openapi.yaml).
+
+El primer build tarda más porque descarga imágenes y dependencias. Si la API
+aún no responde, revisa `docker compose logs --tail=80 backend frontend`.
+
+`docker compose down` detiene el entorno y conserva los datos locales.
+`docker compose down --volumes` también borra el volumen de PostgreSQL:
+úsalo solo cuando quieras reiniciar un entorno desechable.
 
 ## Variables de entorno
 
@@ -304,3 +312,27 @@ npm run build
 ## Licencia
 
 No se ha definido una licencia pública para este repositorio. El uso y redistribución deben acordarse con los responsables del proyecto.
+
+## Prueba de navegador del sprint
+
+Con el stack local de Docker Compose activo y datos desechables:
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend exec -- playwright install chromium
+npm --prefix frontend run test:browser
+```
+
+La prueba registra dos cuentas ficticias, publica desde la primera, responde
+desde la segunda y abre el hilo como visitante para comprobar persistencia y
+que el formulario solo se muestra con sesión. GitHub Actions ejecuta el mismo
+flujo contra Next.js, Spring Boot y PostgreSQL, sin usar servicios productivos.
+
+## Pruebas de permisos sobre publicaciones
+
+`mvn test` en `developer-community-platform/` cubre la política de edición y
+archivado en el servicio: el autor, moderación y administración pueden
+gestionar una publicación; otra cuenta con rol de miembro no puede cambiarla.
+Los casos de rechazo verifican que no cambien el contenido, las etiquetas ni
+el estado, y que no se registre una auditoría de éxito. Estas pruebas usan
+entidades ficticias y la política real, sin iniciar HTTP ni PostgreSQL.

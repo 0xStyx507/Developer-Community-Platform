@@ -54,3 +54,40 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: npm run build
+
+  browser:
+    name: Community flow in Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      COMPOSE_PROJECT_NAME: developer-community-browser-ci
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm --prefix frontend ci --no-audit --no-fund
+      - run: npm --prefix frontend exec -- playwright install --with-deps --only-shell chromium
+      - name: Start the disposable Compose stack
+        run: |
+          set -euo pipefail
+          umask 077
+          {
+            printf 'JWT_SECRET=%s\n' "$(openssl rand -hex 32)"
+            printf 'POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 24)"
+          } > .env
+          docker compose up --build --detach
+      - name: Wait for Next.js and Spring Boot
+        run: |
+          curl --fail --silent --show-error --retry 24 --retry-all-errors --retry-delay 5 http://localhost:8080/actuator/health
+          curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 5 http://localhost:3000/register > /dev/null
+      - run: npm --prefix frontend run test:browser
+      - name: Stop and remove the disposable stack
+        if: always()
+        run: docker compose down --volumes --remove-orphans

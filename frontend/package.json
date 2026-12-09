@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "tsc --noEmit"
+    "test": "tsc --noEmit",
+    "test:browser": "node test/community-flow.mjs"
   },
   "dependencies": {
     "next": "14.2.35",
@@ -20,6 +21,7 @@
     "@types/react-dom": "18.3.1",
     "eslint": "8.57.1",
     "eslint-config-next": "14.2.35",
+    "playwright": "1.65.2",
     "typescript": "5.7.2"
   }
 }
