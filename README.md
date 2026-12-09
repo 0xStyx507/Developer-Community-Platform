@@ -304,3 +304,18 @@ npm run build
 ## Licencia
 
 No se ha definido una licencia pública para este repositorio. El uso y redistribución deben acordarse con los responsables del proyecto.
+
+## Prueba de navegador del sprint
+
+Con el stack local de Docker Compose activo y datos desechables:
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend exec -- playwright install chromium
+npm --prefix frontend run test:browser
+```
+
+La prueba registra dos cuentas ficticias, publica desde la primera, responde
+desde la segunda y abre el hilo como visitante para comprobar persistencia y
+que el formulario solo se muestra con sesión. GitHub Actions ejecuta el mismo
+flujo contra Next.js, Spring Boot y PostgreSQL, sin usar servicios productivos.
