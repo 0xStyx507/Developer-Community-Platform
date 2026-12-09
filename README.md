@@ -319,3 +319,12 @@ La prueba registra dos cuentas ficticias, publica desde la primera, responde
 desde la segunda y abre el hilo como visitante para comprobar persistencia y
 que el formulario solo se muestra con sesión. GitHub Actions ejecuta el mismo
 flujo contra Next.js, Spring Boot y PostgreSQL, sin usar servicios productivos.
+
+## Pruebas de permisos sobre publicaciones
+
+`mvn test` en `developer-community-platform/` cubre la política de edición y
+archivado en el servicio: el autor, moderación y administración pueden
+gestionar una publicación; otra cuenta con rol de miembro no puede cambiarla.
+Los casos de rechazo verifican que no cambien el contenido, las etiquetas ni
+el estado, y que no se registre una auditoría de éxito. Estas pruebas usan
+entidades ficticias y la política real, sin iniciar HTTP ni PostgreSQL.
