@@ -27,6 +27,12 @@ participante para responder. No pide credenciales ni conecta con la API:
 los cambios se descartan al recargar o pulsar **Reiniciar demo**.
 La prueba en Chromium valida el flujo en móvil, sin llamadas externas.
 
+### Laboratorio CloudOps sin AWS
+
+[Ejecuta el laboratorio DEV](docs/CLOUDOPS-LAB.md) para comprobar el arranque de
+la app, un fallo controlado, el rollback, la continuidad de un registro y el
+readback de marcadores en Floci (CloudWatch Logs emulado).
+
 ## Estado del proyecto
 
 La plataforma se encuentra en evolución activa. La base actual incluye autenticación, gestión de sesiones, publicaciones, etiquetas, respuestas, perfil de usuario, auditoría, documentación OpenAPI y un frontend inicial en Next.js.

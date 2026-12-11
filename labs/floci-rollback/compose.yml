@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: community_lab
+      POSTGRES_USER: community_lab
+      POSTGRES_PASSWORD: ${DCP_LAB_DB_PASSWORD:?}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "community_lab", "-d", "community_lab"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    image: ${DCP_LAB_BACKEND_IMAGE:?}
+    pull_policy: never
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/community_lab
+      DB_USERNAME: community_lab
+      DB_PASSWORD: ${DCP_LAB_DB_PASSWORD:?}
+      JWT_SECRET: ${DCP_LAB_JWT_SECRET:?}
+      SERVER_PORT: ${DCP_LAB_SERVER_PORT:?}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    image: ${DCP_LAB_FRONTEND_IMAGE:?}
+    pull_policy: never
+
+  floci:
+    image: floci/floci:latest@sha256:195b29ab66504a377114607dab52093ca412cbbeb067e476d58e5a01002ad385
+    environment:
+      FLOCI_DEFAULT_REGION: us-east-1
+    volumes:
+      - floci_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--noproxy", "*", "http://127.0.0.1:4566/_floci/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+networks:
+  default:
+    internal: true
+
+volumes:
+  postgres_data:
+  floci_data:
